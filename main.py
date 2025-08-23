@@ -1,3 +1,4 @@
+# version 111
 from random import randint, choice
 from sys import exit
 import pygame
@@ -23,7 +24,7 @@ class Player(pygame.sprite.Sprite):
 
     def player_input(self):
         keys = pygame.key.get_pressed()
-        if keys[pygame.K_SPACE] and self.rect.bottom >= 300:
+        if keys[pygame.K_SPACE] and self.rect.bottom >= 300 and pygame.time.get_ticks() - start_time > 200:
             self.gravity = -20
             self.jump_sound.play()
 
@@ -182,7 +183,7 @@ player_stand_rect = player_stand.get_rect(center = (400,150))
 game_name = test_font.render('Serenity Shall Perish', False, (111, 196, 169))
 game_name_rect = game_name.get_rect(center = (400,40))
 
-game_message = test_font.render('Press space to start', False, (111, 196, 169))
+game_message = test_font.render('Press any key to start', False, (111, 196, 169))
 game_message_rect = game_message.get_rect(center = (400,280))
 
 # Timer
@@ -225,9 +226,10 @@ while True:
                 fly_surf = fly_frames[fly_frame_index]
 
         # Restarting game
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+        elif event.type == pygame.KEYDOWN or event.type == pygame.MOUSEBUTTONDOWN:
             game_active = True
             start_time = pygame.time.get_ticks()
+            pygame.event.clear()
 
 
 
@@ -257,7 +259,7 @@ while True:
         # update high score
         if score > highscore:
             highscore = score
-            save_highscore(highscore)
+            save_highscore(score)
 
         score_message = test_font.render(f'Current Score: {score}', False, (111, 196, 169))
         score_message_rect = score_message.get_rect(center=(400, 360))
